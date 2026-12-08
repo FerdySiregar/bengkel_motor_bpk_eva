@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe Mobile-First - Toko Mitra Motor (Bp. Eva)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-200 flex flex-col items-center justify-center min-h-screen p-4 font-sans text-slate-800">
+
+  <div class="mb-3 text-center max-w-md">
+    <span class="bg-slate-800 text-white text-xs px-3 py-1 rounded-full font-semibold">LOW-FIDELITY WIREFRAME (MOBILE-FIRST)</span>
+    <p class="text-xs text-slate-600 mt-1">Klik tab menu di bawah layar HP untuk berpindah antar 4 halaman inti</p>
+  </div>
+
+  <div class="w-[375px] h-[720px] bg-white rounded-[32px] shadow-2xl border-4 border-slate-800 flex flex-col overflow-hidden relative">
+
+    <div class="bg-slate-900 text-white text-[11px] px-5 py-2 flex justify-between items-center">
+      <span>08:30 WITA</span>
+      <span class="font-bold tracking-wider">MITRA MOTOR ENDE</span>
+      <span>100%</span>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 pb-20 space-y-4">
+
+      <!-- LAYAR 1: BERANDA & INFO TOKO -->
+      <section id="screen-beranda" class="space-y-4">
+        <div class="border-2 border-dashed border-slate-400 bg-slate-50 rounded-xl p-4 text-center">
+          <div class="w-12 h-12 bg-slate-300 rounded-full mx-auto mb-2 flex items-center justify-center font-bold text-slate-600">LOGO</div>
+          <h1 class="font-bold text-lg text-slate-900">TOKO MITRA MOTOR</h1>
+          <p class="text-xs text-slate-500">Suku Cadang & Jasa Servis Motor (Sejak 2011)</p>
+          <span class="inline-block mt-2 bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-300">
+            ● BUKA: 08.00 – 21.00 WITA
+          </span>
+        </div>
+
+        <div class="border border-slate-300 rounded-xl p-3 space-y-2">
+          <h2 class="font-bold text-sm border-b pb-1">Informasi Lokasi & Layanan</h2>
+          <p class="text-xs text-slate-600">📍 Jl. Kelimutu, Kel. Kelimutu, Kec. Ende Tengah, Kab. Ende, NTT</p>
+          <p class="text-xs text-slate-600">🔧 Tersedia 4 Mekanik Berpengalaman (1 Motor = 1 Mekanik)</p>
+          <div class="h-24 bg-slate-200 rounded-lg border border-dashed border-slate-400 flex items-center justify-center text-xs text-slate-500">
+            [Placeholder Peta Google Maps Lokasi Toko]
+          </div>
+        </div>
+
+        <button onclick="showScreen('katalog')" class="w-full bg-slate-800 text-white font-semibold py-3 rounded-xl text-sm shadow">
+          🔍 Cek Katalog & Harga Sparepart →
+        </button>
+
+        <div class="border border-slate-300 rounded-xl p-3">
+          <h3 class="font-bold text-xs text-slate-500 uppercase mb-2">Produk Populer</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="border p-2 rounded-lg bg-slate-50">
+              <div class="h-14 bg-slate-200 rounded mb-1 flex items-center justify-center text-[10px]">Foto Oli</div>
+              <p class="font-bold">Oli Prima XP</p>
+              <p class="text-slate-600">Rp 60.000</p>
+            </div>
+            <div class="border p-2 rounded-lg bg-slate-50">
+              <div class="h-14 bg-slate-200 rounded mb-1 flex items-center justify-center text-[10px]">Foto Kampas</div>
+              <p class="font-bold">Kampas Rem Federal</p>
+              <p class="text-slate-600">Rp 60.000</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR 2: KATALOG & PENCARIAN SPAREPART -->
+      <section id="screen-katalog" class="hidden space-y-3">
+        <h2 class="font-bold text-base">Katalog & Cek Cepat Stok</h2>
+        
+        <input type="text" placeholder="Cari nama barang / kode..." class="w-full border border-slate-400 rounded-lg px-3 py-2 text-xs bg-slate-50" />
+        <div class="flex gap-1 overflow-x-auto pb-1 text-[11px]">
+          <span class="bg-slate-800 text-white px-2.5 py-1 rounded-full">Semua Tipe</span>
+          <span class="border border-slate-400 px-2.5 py-1 rounded-full">Mio</span>
+          <span class="border border-slate-400 px-2.5 py-1 rounded-full">Honda</span>
+          <span class="border border-slate-400 px-2.5 py-1 rounded-full">Yamaha</span>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="border border-slate-300 rounded-xl p-2.5 flex gap-3 items-center">
+            <div class="w-16 h-16 bg-slate-200 rounded-lg flex items-center justify-center text-[10px] text-slate-500 shrink-0">[Foto]</div>
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between">
+                <span class="font-bold text-slate-900">Kampas Rem Belakang</span>
+                <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[10px] font-bold">Stok: 12</span>
+              </div>
+              <p class="text-slate-500 text-[11px]">Merek: Federal | Mio - Jupiter MX</p>
+              <p class="font-bold text-sm mt-1">Rp 60.000 / Set</p>
+            </div>
+          </div>
+
+          <div class="border border-slate-300 rounded-xl p-2.5 flex gap-3 items-center">
+            <div class="w-16 h-16 bg-slate-200 rounded-lg flex items-center justify-center text-[10px] text-slate-500 shrink-0">[Foto]</div>
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between">
+                <span class="font-bold text-slate-900">Oli Mesin Prima XP</span>
+                <span class="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[10px] font-bold">Stok: 24</span>
+              </div>
+              <p class="text-slate-500 text-[11px]">Merek: Pertamina | Semua Tipe</p>
+              <p class="font-bold text-sm mt-1">Rp 60.000 / Botol</p>
+            </div>
+          </div>
+
+          <div class="border border-slate-300 rounded-xl p-2.5 flex gap-3 items-center opacity-75">
+            <div class="w-16 h-16 bg-slate-200 rounded-lg flex items-center justify-center text-[10px] text-slate-500 shrink-0">[Foto]</div>
+            <div class="flex-1 text-xs">
+              <div class="flex justify-between">
+                <span class="font-bold text-slate-900">Shock Belakang Ride It</span>
+                <span class="bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded text-[10px] font-bold">Stok Habis</span>
+              </div>
+              <p class="text-slate-500 text-[11px]">Merek: Ride It | Semua Tipe</p>
+              <p class="font-bold text-sm mt-1">Rp 250.000 / Set</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR 3: DASHBOARD ADMIN STOK & HARGA -->
+      <section id="screen-admin" class="hidden space-y-3">
+        <div class="flex justify-between items-center">
+          <h2 class="font-bold text-base">Dashboard Pemilik (Bp. Eva)</h2>
+          <span class="text-[10px] bg-slate-200 px-2 py-1 rounded font-bold">Role: Admin</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="border-2 border-slate-800 rounded-xl p-2.5 bg-slate-50">
+            <p class="text-slate-500 text-[11px]">Omzet Barang Hari Ini</p>
+            <p class="font-bold text-base mt-0.5">Rp 840.000</p>
+          </div>
+          <div class="border border-amber-400 bg-amber-50 rounded-xl p-2.5">
+            <p class="text-amber-800 text-[11px]">Peringatan Stok Menipis</p>
+            <p class="font-bold text-base text-amber-900 mt-0.5">3 Item (&lt; 5)</p>
+          </div>
+        </div>
+
+        <button class="w-full border-2 border-dashed border-slate-800 py-2 rounded-xl text-xs font-bold hover:bg-slate-100">
+          + Tambah Sparepart Baru (CRUD + Upload Foto)
+        </button>
+
+        <div class="border border-slate-300 rounded-xl overflow-hidden text-xs">
+          <div class="bg-slate-100 px-3 py-2 font-bold border-b flex justify-between">
+            <span>Kelola Stok & Harga</span>
+            <span>Aksi</span>
+          </div>
+          <div class="divide-y">
+            <div class="p-2.5 flex justify-between items-center">
+              <div>
+                <p class="font-bold">Bearing SKR (All)</p>
+                <p class="text-[11px] text-slate-500">Rp 20.000 | Stok: <b class="text-rose-600">2 pcs</b></p>
+              </div>
+              <div class="space-x-1">
+                <button class="border px-2 py-1 rounded text-[10px]">Edit</button>
+                <button class="border border-rose-300 text-rose-600 px-2 py-1 rounded text-[10px]">Hapus</button>
+              </div>
+            </div>
+            <div class="p-2.5 flex justify-between items-center">
+              <div>
+                <p class="font-bold">Ban Dalam ERC (All)</p>
+                <p class="text-[11px] text-slate-500">Rp 50.000 | Stok: 15 pcs</p>
+              </div>
+              <div class="space-x-1">
+                <button class="border px-2 py-1 rounded text-[10px]">Edit</button>
+                <button class="border border-rose-300 text-rose-600 px-2 py-1 rounded text-[10px]">Hapus</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR 4: FORM CATAT TRANSAKSI -->
+      <section id="screen-transaksi" class="hidden space-y-3 text-xs">
+        <h2 class="font-bold text-base">Form Catat Transaksi / Nota</h2>
+
+        <div>
+          <label class="font-bold block mb-1">Nama Pelanggan</label>
+          <input type="text" value="Bpk. Yohanes" class="w-full border border-slate-400 rounded-lg px-3 py-2 bg-slate-50" />
+        </div>
+
+        <div>
+          <label class="font-bold block mb-1">Pilih Mekanik (Jika Servis)</label>
+          <select class="w-full border border-slate-400 rounded-lg px-3 py-2 bg-slate-50">
+            <option>-- Hanya Beli Barang (Tanpa Mekanik) --</option>
+            <option selected>Mekanik 1 (Aktif)</option>
+            <option>Mekanik 2</option>
+            <option>Mekanik 3</option>
+            <option>Mekanik 4</option>
+          </select>
+        </div>
+
+        <div class="border border-slate-300 rounded-xl p-2.5 space-y-2 bg-slate-50">
+          <div class="flex justify-between items-center">
+            <span class="font-bold">Daftar Sparepart Diambil</span>
+            <button class="bg-slate-800 text-white px-2 py-1 rounded text-[10px]">+ Pilih Barang</button>
+          </div>
+          <div class="flex justify-between text-[11px] border-b pb-1">
+            <span>1x Oli Mesin Prima XP</span>
+            <span class="font-semibold">Rp 60.000</span>
+          </div>
+          <div class="flex justify-between text-[11px]">
+            <span>1x Kampas Rem Federal</span>
+            <span class="font-semibold">Rp 60.000</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-1">Format Nota Pelanggan</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="border border-slate-400 p-2 rounded-lg flex items-center gap-1.5">
+              <input type="radio" name="nota" /> Nota Barang Saja
+            </label>
+            <label class="border-2 border-slate-800 bg-slate-100 p-2 rounded-lg flex items-center gap-1.5 font-semibold">
+              <input type="radio" name="nota" checked /> Nota Gabung Jasa
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold block mb-1">Biaya Jasa Mekanik (Rp)</label>
+          <input type="number" value="25000" class="w-full border border-slate-400 rounded-lg px-3 py-2 bg-slate-50" />
+        </div>
+
+        <div class="bg-slate-900 text-white p-3 rounded-xl flex justify-between items-center">
+          <div>
+            <p class="text-[10px] text-slate-300">Total Bayar (Otomatis Potong Stok)</p>
+            <p class="font-bold text-base">Rp 145.000</p>
+          </div>
+          <button class="bg-emerald-500 text-slate-950 font-bold px-3 py-2 rounded-lg text-xs">
+            Simpan & Cetak
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bg-white border-t-2 border-slate-800 grid grid-cols-4 text-[10px] font-bold text-center">
+      <button onclick="showScreen('beranda')" id="nav-beranda" class="py-2.5 bg-slate-800 text-white">
+        🏠<br/>Beranda
+      </button>
+      <button onclick="showScreen('katalog')" id="nav-katalog" class="py-2.5 text-slate-600 hover:bg-slate-100">
+        🔍<br/>Katalog
+      </button>
+      <button onclick="showScreen('admin')" id="nav-admin" class="py-2.5 text-slate-600 hover:bg-slate-100">
+        📊<br/>Admin Stok
+      </button>
+      <button onclick="showScreen('transaksi')" id="nav-transaksi" class="py-2.5 text-slate-600 hover:bg-slate-100">
+        🧾<br/>Transaksi
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    function showScreen(name) {
+      const screens = ['beranda', 'katalog', 'admin', 'transaksi'];
+      screens.forEach(s => {
+        document.getElementById('screen-' + s).classList.add('hidden');
+        document.getElementById('nav-' + s).className = 'py-2.5 text-slate-600 hover:bg-slate-100';
+      });
+      document.getElementById('screen-' + name).classList.remove('hidden');
+      document.getElementById('nav-' + name).className = 'py-2.5 bg-slate-800 text-white';
+    }
+  </script>
+</body>
+</html>
