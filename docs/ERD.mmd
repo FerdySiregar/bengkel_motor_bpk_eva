@@ -1,0 +1,64 @@
+erDiagram
+    users ||--o{ service_orders : "mencatat / menangani (1-N)"
+    categories ||--o{ spareparts : "mengelompokkan (1-N)"
+    service_orders ||--|{ order_items : "memiliki detail (1-N)"
+    spareparts ||--o{ order_items : "tercatat dalam (1-N)"
+
+    users {
+        bigint id PK
+        varchar name
+        varchar email UK
+        varchar password
+        enum role "admin | staff"
+        varchar no_hp
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    categories {
+        bigint id PK
+        varchar nama_kategori
+        text deskripsi
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    spareparts {
+        bigint id PK
+        bigint category_id FK
+        varchar kode UK
+        varchar nama
+        varchar merek
+        varchar tipe_motor "All | Mio | Honda | Yamaha"
+        integer harga
+        integer stok
+        varchar foto
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    service_orders {
+        bigint id PK
+        bigint user_id FK "Kasir/Admin pencatat"
+        bigint mekanik_id FK "Opsional: Mekanik 1-4"
+        varchar kode_nota UK
+        varchar nama_pelanggan
+        enum jenis_transaksi "beli_barang | servis_barang"
+        enum format_nota "nota_barang_saja | nota_gabung_jasa"
+        integer biaya_jasa
+        integer total_harga
+        datetime tanggal_transaksi
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    order_items {
+        bigint id PK
+        bigint service_order_id FK
+        bigint sparepart_id FK
+        integer qty
+        integer harga_satuan_snapshot
+        integer subtotal
+        timestamp created_at
+        timestamp updated_at
+    }
